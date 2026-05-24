@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+
+<!-- Force desktop-sized viewport -->
+<meta name="viewport" content="width=1440">
+
+<title>Kiln Desktop Viewer</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#0f1117;
+    font-family:Arial, sans-serif;
+}
+
+.viewer{
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:auto;
+}
+
+.desktop-shell{
+    width:1440px;
+    height:900px;
+
+    border-radius:22px;
+    overflow:hidden;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 0 10px #222,
+        0 25px 80px rgba(0,0,0,0.55);
+
+    position:relative;
+
+    /* THIS MAKES IT FIT ON PHONE */
+    transform:scale(0.28);
+
+    transform-origin:center center;
+}
+
+/* Fake desktop top bar */
+.desktop-topbar{
+    height:38px;
+    background:#1f1f1f;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:0 14px;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.red{ background:#ff5f57; }
+.yellow{ background:#ffbd2e; }
+.green{ background:#28c840; }
+
+iframe{
+    width:1440px;
+    height:calc(900px - 38px);
+
+    border:none;
+    display:block;
+    background:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="viewer">
+
+    <div class="desktop-shell">
+
+        <div class="desktop-topbar">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+
+        <iframe
+            src="https://kiln-tech-tools.vercel.app">
+        </iframe>
+
+    </div>
+
+</div>
+
+</body>
+</html>
